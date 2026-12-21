@@ -1,0 +1,332 @@
+/* ============================================================
+   LAYOUT — kerangka halaman: container, navbar, footer, judul bab
+   Dipakai oleh: MainLayout.vue, Navbar.vue, Footer.vue, TeamIdentity.vue
+   (page-hero ditambahkan saat halaman proyek dibuat)
+   ============================================================ */
+
+/* footer selalu menempel di bawah layar walau isi halaman pendek */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-shell > main {
+  flex: 1;
+}
+
+.container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.band {
+  padding-block: 72px;
+}
+
+.band-tint {
+  background: var(--tint);
+}
+
+.section-heading {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--pink);
+  font-family: Manrope, sans-serif;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.section-heading-subtitle {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading-description {
+  margin: 12px 0 0;
+  line-height: 1.7;
+}
+
+.summary-grid {
+  display: grid;
+  max-width: 900px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-inline: auto;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--pink-line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.summary-number {
+  color: var(--pink);
+  font-family: Manrope, sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.summary-card h3,
+.value-card h3 {
+  margin: 0 0 8px;
+}
+
+.summary-card p,
+.value-card p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.value-card {
+  padding: 24px;
+  border: 1px solid var(--pink-line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.value-card > span {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .band {
+    padding-block: 48px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: 100%;
+  height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  /* lebar isi sama dengan .container & footer (1160px) supaya logo sejajar dengan konten */
+  padding-inline: max(24px, calc((100% - 1160px) / 2));
+  border-bottom: 1px solid var(--pink-line);
+  background: var(--white);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--pink);
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.nav-links > a {
+  position: relative;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links > a:hover,
+.nav-links > a.active {
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.nav-links > a::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 2px;
+  background: var(--pink);
+  content: '';
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.nav-links > a:hover::after,
+.nav-links > a.active::after {
+  transform: scaleX(1);
+}
+
+.mobile-menu {
+  display: none;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 48px max(24px, calc((100% - 1160px) / 2)) 24px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr 0.8fr;
+  gap: 48px;
+}
+
+.footer .brand {
+  color: var(--white);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.footer-tagline {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--white);
+  font: 700 20px Manrope, sans-serif;
+}
+
+.footer-col p {
+  margin: 0 0 8px;
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-col .footer-campus {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.footer-link {
+  display: block;
+  width: fit-content;
+  margin-bottom: 12px;
+  color: var(--white);
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+.footer-copy {
+  margin: 36px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  font-size: 12px;
+}
+
+/* ---------- Judul bab / subbab ---------- */
+.chapter-title {
+  margin: 0 0 14px;
+  color: var(--pink);
+  font: 800 clamp(38px, 5.5vw, 64px) / 1.1 Manrope, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.subchapter-title {
+  margin: 0 0 18px;
+  font: 700 clamp(20px, 2.4vw, 26px) / 1.3 Manrope, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    width: calc(100% - 34px);
+  }
+
+  .navbar {
+    height: 70px;
+    padding-inline: 17px;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 69px;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 22px 24px 26px;
+    border-bottom: 1px solid var(--pink-line);
+    background: var(--white);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links > a::after {
+    bottom: -4px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
