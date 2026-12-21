@@ -75,4 +75,5 @@ Pengunjung dapat membuka landing page dan berpindah ke halaman utama lain melalu
 - Check-in: Kamis 10:30, Discord/Onsite
 - Review, retrospective, planning: [tanggal/jam/tautan kalender].
 - Catatan dan update mingguan: Status updates pada Project.
-- GitHub Project: https://github.com/users/nikennaa/projects/1 
+- GitHub Project: https://github.com/users/nikennaa/projects/1
+- 
